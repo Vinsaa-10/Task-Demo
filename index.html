@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkbox Example</title>
+    <style>
+        /* CSS यहाँ है, ताकि आउटपुट थोड़ा बेहतर दिखे */
+        #message {
+            margin-top: 20px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: blue; /* default color */
+        }
+    </style>
+</head>
+<body>
+
+    <h1>अगला ठिकाना वो जगह है –<br>
+        जहाँ मिट्टी की खुशबू और हँसी की गूँज एक साथ सुनाई देती है,<br>
+        जहाँ कदमों की आवाज़ और तालियों की धुन मिलती है...<br>
+        सोचो ज़रा – गेंद, दोस्ती और जोश कहाँ मिलता है? 🏏🏃‍♂️<br><br>
+        वही है तुम्हारा अगला पड़ाव –<br></h1>
+
+    <div>
+        <input type="checkbox" id="checkbox1" onclick="checkSelection(1)">
+        <label for="checkbox1">Hint 1 </label>
+    </div>
+    <div>
+        <input type="checkbox" id="checkbox2" onclick="checkSelection(2)">
+        <label for="checkbox2">Hint 2</label>
+    </div>
+
+    <p id="message"></p>
+
+    <script>
+        function checkSelection(checkboxNumber) {
+            const checkbox1 = document.getElementById('checkbox1');
+            const checkbox2 = document.getElementById('checkbox2');
+            const messageElement = document.getElementById('message');
+
+            // सुनिश्चित करें कि एक बार में केवल एक ही चेकबॉक्स चुना जाए
+            if (checkboxNumber === 1 && checkbox1.checked) {
+                checkbox2.checked = false; // दूसरे को अनचेक करें
+            } else if (checkboxNumber === 2 && checkbox2.checked) {
+                checkbox1.checked = false; // पहले को अनचेक करें
+            }
+            
+            // मैसेज (सन्देश) दिखाएँ
+            if (checkbox1.checked) {
+                messageElement.textContent = "🎉 वाह! तुमने बिल्कुल सही सोचातुम्हारा दिमाग तो GPS से भी तेज़ है 😎 लगता है तुम अपने बर्थडे मिशन के असली जासूस हो 🔍अब चलो, अगले रहस्य की ओर बढ़ो...क्योंकि सरप्राइज अभी बाकी है! 🎁";
+                messageElement.style.color = "green";
+            } else if (checkbox2.checked) {
+                messageElement.textContent = "😜 ओह हो SHURSAA ! लगता है तुम्हारा दिमाग थोड़ा छुट्टी पर चला गया 🏖️तुम ये पज़ल हल करने में नाकाम रहे 🤪अब जो तुम्हारा दोस्त बोलेगा – तुम्हें वही करना होगा! (जैसे: 10 बार कूदना या गाना गाना) 🎤";
+                messageElement.style.color = "red";
+            } else {
+                messageElement.textContent = ""; // जब कोई चेकबॉक्स चेक न हो
+            }
+        }
+    </script>
+
+</body>
+</html>
